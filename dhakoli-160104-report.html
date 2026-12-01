@@ -503,25 +503,37 @@
             dashArray: '5, 5'
         }).bindPopup('<strong>Dhakoli Core (Pincode 160104)</strong><br>Approximate boundary of pincode area').addTo(map);
 
-        // Infrastructure Projects
+        // Infrastructure Projects (corrected alignments based on actual routes)
         const infraProjects = [
             {
                 name: "Zirakpur-Panchkula Bypass (Approved)",
-                coords: [[30.675, 76.730], [30.680, 76.740], [30.685, 76.750], [30.690, 76.755]],
+                coords: [
+                    [30.658, 76.745],  // Start: NH-7 junction near McDonald's Zirakpur
+                    [30.662, 76.738],  // Through Peer Muchalla
+                    [30.665, 76.730],  // Through Sanoli
+                    [30.668, 76.722],  // Through Gazipur
+                    [30.672, 76.715],  // Crossing NH-205A
+                    [30.678, 76.710],  // Towards Panchkula
+                    [30.685, 76.705]   // End: NH-5 near Sector 4 Panchkula
+                ],
                 color: '#28a745',
                 status: 'Approved (Code 3)',
-                details: '19.2km, 6-lane access-controlled, 5 flyovers<br>₹1,878 Cr | ECD 2027<br>Passes through Dhakoli catchment'
+                details: '19.2km, 6-lane access-controlled, 5 flyovers<br>₹1,878 Cr | ECD 2027<br>Starts NH-7 (McDonald\'s Zirakpur) → Peer Muchalla → Gazipur → NH-5 Sector 4 Panchkula'
             },
             {
                 name: "PR-7 Airport Road Spur (Tender Floated)",
-                coords: [[30.670, 76.720], [30.675, 76.730], [30.680, 76.740]],
+                coords: [
+                    [30.670, 76.720],  // NH-205A junction
+                    [30.672, 76.725],  // Connecting to bypass
+                    [30.668, 76.730]   // Zirakpur Bypass junction
+                ],
                 color: '#ffc107',
                 status: 'Tender Floated (Code 2→4)',
                 details: '10.3km connecting NH-205A to Zirakpur Bypass<br>₹603 Cr | Construction Dec 2024<br>ECD 2026-27'
             },
             {
                 name: "Tricity Metro Phase 1 - Zirakpur Station (Approved)",
-                coords: [30.695, 76.765],
+                coords: [30.652, 76.758],
                 color: '#28a745',
                 status: 'Approved (Code 3)',
                 details: '39km Chandigarh-Mohali-Panchkula<br>Zirakpur station ~3-5km from Dhakoli<br>ECD 2027-2037',
@@ -529,14 +541,23 @@
             },
             {
                 name: "NH-205A Upgrade (Under Construction)",
-                coords: [[30.670, 76.715], [30.675, 76.725], [30.680, 76.735]],
+                coords: [
+                    [30.660, 76.718],
+                    [30.670, 76.718],
+                    [30.680, 76.718],
+                    [30.690, 76.718]
+                ],
                 color: '#17a2b8',
                 status: 'Under Construction (Code 4)',
-                details: 'Ambala-Chandigarh 4-laning<br>Adjacent to Dhakoli Main<br>ECD 2025'
+                details: 'Ambala-Chandigarh 4-laning (NH-205A)<br>Runs along western edge of Dhakoli/Zirakpur<br>ECD 2025 | Existing arterial improvement'
             },
             {
                 name: "PR-7 Main Airport Road (Operational)",
-                coords: [[30.650, 76.700], [30.660, 76.710], [30.670, 76.720]],
+                coords: [
+                    [30.650, 76.700],
+                    [30.660, 76.710],
+                    [30.670, 76.720]
+                ],
                 color: '#6f42c1',
                 status: 'Operational (Code 6)',
                 details: '200ft expressway Zirakpur to Airport/IT City<br>Operational 2024 | 8-10km from Dhakoli<br>20min to Airport'
@@ -563,12 +584,12 @@
             }
         });
 
-        // Employment Hubs
+        // Employment Hubs (corrected positions)
         const employmentHubs = [
-            { name: "Mohali IT City (40k+ jobs)", coords: [30.700, 76.715], dist: "~10km" },
+            { name: "Mohali IT City (40k+ jobs)", coords: [30.695, 76.725], dist: "~8km" },
             { name: "Chandigarh IT Park", coords: [30.740, 76.780], dist: "~12km" },
-            { name: "Rajpura Industrial Area", coords: [30.480, 76.600], dist: "~15km" },
-            { name: "Chandigarh Sec 17 (Admin/Finance)", coords: [30.740, 76.770], dist: "~12km" },
+            { name: "Rajpura Industrial Area", coords: [30.480, 76.600], dist: "~22km" },
+            { name: "Chandigarh Sec 17 (Admin/Finance)", coords: [30.740, 76.770], dist: "~11km" },
             { name: "Chandigarh International Airport", coords: [30.670, 76.790], dist: "~8km via PR-7" }
         ];
 
@@ -583,22 +604,22 @@
             }).bindPopup(`<strong>${hub.name}</strong><br>Distance from Dhakoli: ${hub.dist}`).addTo(map);
         });
 
-        // Key Growth Drivers - Special markers on map
+        // Key Growth Drivers - Special markers on map (corrected positions)
         const growthDrivers = [
             {
                 id: 1,
                 name: "Zirakpur-Panchkula Bypass",
                 status: "Approved",
-                coords: [30.682, 76.748],
+                coords: [30.665, 76.730],  // Near Gazipur/Sanoli on bypass route
                 color: '#28a745',
-                details: '₹1,878 Cr | 19.2km | 6-lane access-controlled<br>5 flyovers | ECD 2027<br>Passes through Dhakoli catchment',
+                details: '₹1,878 Cr | 19.2km | 6-lane access-controlled<br>5 flyovers | ECD 2027<br>NH-7 (McDonald\'s Zirakpur) → Peer Muchalla → Gazipur → NH-5 Sector 4 Panchkula',
                 badge: '🟢'
             },
             {
                 id: 2,
                 name: "PR-7 Airport Road Spur",
                 status: "Tender Floated",
-                coords: [30.672, 76.728],
+                coords: [30.670, 76.725],  // NH-205A to bypass junction
                 color: '#ffc107',
                 details: '₹603 Cr | 10.3km | NH-205A to Zirakpur Bypass<br>Construction start: Dec 2024<br>ECD 2026-27',
                 badge: '🟡'
@@ -607,7 +628,7 @@
                 id: 3,
                 name: "Tricity Metro Phase 1",
                 status: "Approved",
-                coords: [30.695, 76.765],
+                coords: [30.652, 76.758],  // Zirakpur station area
                 color: '#28a745',
                 details: '₹? Cr | 39km | Chandigarh-Mohali-Panchkula<br>Zirakpur station ~3-5km from Dhakoli<br>ECD 2027-2037',
                 badge: '🟢'
@@ -616,9 +637,9 @@
                 id: 4,
                 name: "NH-205A Upgrade",
                 status: "Under Construction",
-                coords: [30.675, 76.722],
+                coords: [30.675, 76.718],  // On NH-205A western edge of Dhakoli
                 color: '#17a2b8',
-                details: 'Ambala-Chandigarh 4-laning<br>Adjacent to Dhakoli Main<br>ECD 2025 | Existing arterial improvement',
+                details: 'Ambala-Chandigarh 4-laning (NH-205A)<br>Runs along western edge of Dhakoli/Zirakpur<br>ECD 2025 | Existing arterial improvement',
                 badge: '🔵'
             }
         ];
@@ -640,7 +661,7 @@
             `).addTo(map);
         });
 
-        // Key Residential Projects
+        // Key Residential Projects (positioned along NH-205A / Zirakpur Road corridor)
         const projects = [
             { name: "Jarnail Enclave", coords: [30.678, 76.742], price: "₹7,500/sf", status: "UC", rera: "PBRERA-SAS79-PR0745", type: "Premium" },
             { name: "La Prisma", coords: [30.676, 76.740], price: "₹6,350/sf", status: "UC", rera: "—", type: "Premium" },
@@ -651,7 +672,9 @@
             { name: "Urban Vatika", coords: [30.673, 76.740], price: "₹5,550/sf", status: "RTM", rera: "—", type: "Ready" },
             { name: "Lake View Complex", coords: [30.672, 76.738], price: "₹5,450/sf", status: "RTM", rera: "—", type: "Ready" },
             { name: "Sushma Crescent", coords: [30.671, 76.736], price: "₹5,250/sf", status: "RTM", rera: "—", type: "Ready" },
-            { name: "Divine Solitaire", coords: [30.670, 76.734], price: "~₹5,500/sf", status: "UC", rera: "—", type: "New Launch" }
+            { name: "Divine Solitaire", coords: [30.670, 76.734], price: "~₹5,500/sf", status: "UC", rera: "—", type: "New Launch" },
+            { name: "Gazipur Projects", coords: [30.668, 76.722], price: "₹4,900-5,200/sf", status: "Mixed", rera: "—", type: "Value Segment" },
+            { name: "Peer Muchalla Projects", coords: [30.662, 76.738], price: "₹4,500-5,000/sf", status: "Mixed", rera: "—", type: "Budget Segment" }
         ];
 
         projects.forEach(proj => {
