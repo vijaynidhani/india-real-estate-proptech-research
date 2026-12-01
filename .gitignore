@@ -1,0 +1,43 @@
+# Market Intelligence Skill - Git Ignore
+
+# GitHub config (contains repo settings, never commit actual config with credentials)
+github-config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Reports (optional - uncomment to track reports in git)
+# *.md
+# !README.md
+# !SKILL.md
+
+# Data files (optional - uncomment to track data)
+# data/*.json
+# data/*.csv
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp

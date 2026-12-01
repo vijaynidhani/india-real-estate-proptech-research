@@ -1,0 +1,38 @@
+# GitHub Configuration Template
+# Copy to github-config.yaml and customize
+# This file is gitignored - do not commit credentials
+
+github:
+  # Repository settings
+  repo_name: "market-intelligence"
+  owner: "your-github-username"  # Your GitHub username or organization
+  branch: "main"
+  use_ssh: false  # Set true if using SSH keys (git@github.com:...)
+
+  # Push behavior
+  auto_push_on_report: false  # Set true to auto-push after report generation
+  commit_message_template: "Update {report_name} - {timestamp}"
+
+  # File patterns to include/exclude
+  include_patterns:
+    - "*.md"
+    - "data/*.json"
+    - "data/*.csv"
+  exclude_patterns:
+    - "README.md"
+    - "SKILL.md"
+    - "CHANGELOG.md"
+    - "templates/*.csv"
+    - "test_*.py"
+    - ".gitignore"
+    - "github-config.yaml"  # Never commit this file!
+
+  # GitHub Pages (optional - for publishing reports as website)
+  pages:
+    enabled: false
+    source_branch: "gh-pages"
+    docs_dir: "docs"
+
+# Git credentials (managed separately - DO NOT PUT HERE)
+# Use: gh auth login  OR  git config credential.helper store
+# SSH: Add key to GitHub account settings
